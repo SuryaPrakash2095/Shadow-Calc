@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Shadow Calc V2</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+
+<body>
+
+<header>
+    <h1>Shadow Calc V2</h1>
+    <p>Calculate. Train. Improve.</p>
+</header>
+
+<nav class="mode-nav">
+    <button data-mode="normal" class="active">
+        Normal
+    </button>
+
+    <button data-mode="training">
+        Training
+    </button>
+
+    <button data-mode="challenge">
+        Challenge
+    </button>
+</nav>
+
+<main class="container">
+
+    <!-- Calculator -->
+    <section id="calculator" class="panel">
+        <h2>Calculator</h2>
+
+        <div id="display">0</div>
+
+        <div class="keypad">
+            <button data-key="C" class="special">C</button>
+            <button data-key="DEL" class="special">DEL</button>
+            <button data-key="/" class="operator">÷</button>
+            <button data-key="*" class="operator">×</button>
+
+            <button data-key="7">7</button>
+            <button data-key="8">8</button>
+            <button data-key="9">9</button>
+            <button data-key="-" class="operator">−</button>
+
+            <button data-key="4">4</button>
+            <button data-key="5">5</button>
+            <button data-key="6">6</button>
+            <button data-key="+" class="operator">+</button>
+
+            <button data-key="1">1</button>
+            <button data-key="2">2</button>
+            <button data-key="3">3</button>
+            <button data-key="=" class="equals">=</button>
+
+            <button data-key="0" class="zero">0</button>
+            <button data-key=".">.</button>
+        </div>
+    </section>
+
+    <!-- Mental Math -->
+    <section id="training-panel" class="panel" hidden>
+        <h2 id="training-title">Mental Math Training</h2>
+
+        <p id="training-description">
+            Solve the question mentally.
+        </p>
+
+        <div class="stats">
+            <div>
+                <span>Level</span>
+                <strong id="level">1</strong>
+            </div>
+
+            <div>
+                <span>Accuracy</span>
+                <strong id="accuracy">0%</strong>
+            </div>
+
+            <div>
+                <span>Attempted</span>
+                <strong id="total">0</strong>
+            </div>
+
+            <div>
+                <span>Correct</span>
+                <strong id="correct">0</strong>
+            </div>
+        </div>
+
+        <button id="new-question" class="primary">
+            Start Question
+        </button>
+
+        <div id="question" class="question">
+            Ready?
+        </div>
+
+        <p id="timer"></p>
+
+        <input id="answer-input"
+               type="number"
+               step="1"
+               placeholder="Your answer">
+
+        <button id="submit-answer" class="primary">
+            Submit Answer
+        </button>
+
+        <p id="training-feedback" role="status"></p>
+    </section>
+
+    <!-- AI Calculator -->
+    <section class="panel">
+        <h2>AI Calculator</h2>
+
+        <textarea id="smart-input"
+            placeholder="Example: Square root of 16 plus 25">
+        </textarea>
+
+        <button id="smart-btn" class="primary">
+            Smart Calculate
+        </button>
+
+        <button id="ai-btn" class="primary">
+            Ask Gemini
+        </button>
+
+        <pre id="smart-result" role="status"></pre>
+    </section>
+
+    <!-- History -->
+    <section class="panel">
+        <h2>Calculation History</h2>
+
+        <button id="clear-history" class="danger">
+            Clear History
+        </button>
+
+        <div id="history-list"></div>
+    </section>
+
+</main>
+
+<script src="/script.js"></script>
+</body>
+</html>
